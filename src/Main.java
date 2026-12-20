@@ -81,6 +81,7 @@ public class Main {
                     break;
 
                 case 4:
+                    arena1.listarPersonagens();
                     System.out.print("Informe o id do personagem que deseja editar: ");
                     int idEditBusca = sc.nextInt();
                     arena1.editarPersonagem(idEditBusca);
