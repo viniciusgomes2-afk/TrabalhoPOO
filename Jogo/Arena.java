@@ -49,21 +49,24 @@ public class Arena {
             System.out.print("Novo nome: " );
             novoNome = sc.nextLine();
             if(novoNome.isBlank()){
-            System.out.println("Cidade nao pode ser vazia!");
+            System.out.println("O nome nao pode ser vazio!");
          } else {
             condicao = true;
          }
         }
-         listaPersonagens.get(id).setNome(novoNome);
+        listaPersonagens.get(id).setNome(novoNome);
+        condicao = false;
 
-         try{
-            System.out.print("Nova vida: " );
-            novaVida = sc.nextInt();
+        while (!condicao) {
+            try{
+              System.out.print("Nova vida: " );
+              novaVida = sc.nextInt();
          } catch (InputMismatchException e) {
-            System.out.println("Digite apenas numeros inteiros.");
-            sc.nextLine();   
-         }
-         listaPersonagens.get(id).setVidaMaxima(novaVida);
+              System.out.println("Digite apenas numeros inteiros.");
+              sc.nextLine();   
+        }   
+        }
+        listaPersonagens.get(id).setVidaMaxima(novaVida);
 
          try{
          System.out.print("Novo dano: " );
