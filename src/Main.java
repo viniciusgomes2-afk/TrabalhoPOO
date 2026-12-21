@@ -103,7 +103,7 @@ public class Main {
                     Personagem p2 = arena1.buscarPorNome(nomeP2);
 
                     if (p1 != null && p2 != null && p1 != p2) {
-                        new Batalha(p1, p2).executar();
+                        new Batalha(p1, p2).executar(sc);
                     } else {
                         System.out.println("Personagens invalidos!");
                     }
