@@ -1,7 +1,6 @@
 package Jogo;
 
 import java.util.ArrayList;
-
 import personagens.Personagem;
 
 public class Arena {
@@ -15,25 +14,25 @@ public class Arena {
         return listaPersonagens.size();
     }
 
-    public void listarPersonagens() { // LISTA TODOS OS PERSONAGENS
+    public void listarPersonagens() {
         System.out.println("-----LISTA DE PERSONAGENS-----");
         if (listaPersonagens.isEmpty()) {
             System.out.println("Nenhum personagem cadastrado.");
             return;
         }
-        for (int i = 0; i < listaPersonagens.size(); i++) { //Percorre o arraylist
+
+        for (int i = 0; i < listaPersonagens.size(); i++) {
             System.out.println(i + ". " + listaPersonagens.get(i).getNome());
         }
     }
 
-    // Pede um id valido ao usuario (so aceita ids que existem na lista)
-    public int pedirId(String mensagem) {
-        return Entrada.lerInteiro(mensagem, 0, listaPersonagens.size() - 1);
-    }
+    public void excluirPersonagem(int numeroId) {
+        if (numeroId < 0 || numeroId >= listaPersonagens.size()) {
+            System.out.println("Id de personagem invalido.");
+            return;
+        }
 
-    public void excluirPersonagem(int numeroId) { // TIRA UM PERSONAGEM DA LISTA
         System.out.println("O personagem " + listaPersonagens.get(numeroId).getNome() + " foi removido.");
-        System.out.println("Consulte a lista de personagens para obter indices atualizados.");
         listaPersonagens.remove(numeroId);
     }
 
@@ -46,18 +45,17 @@ public class Arena {
         return null;
     }
 
-    public void editarPersonagem(int id) {
+    public void editarPersonagem(int id, String novoNome, int novaVida, int novoDano) {
+        if (id < 0 || id >= listaPersonagens.size()) {
+            System.out.println("Id de personagem invalido.");
+            return;
+        }
+
         Personagem p = listaPersonagens.get(id);
-        System.out.println("Editando o Personagem: " + p.getNome());
-
-        p.setNome(Entrada.lerTexto("Novo nome: "));
-
-        // CORRECAO: antes so mudava a vida maxima; agora muda a vida atual tambem
-        int novaVida = Entrada.lerInteiroMinimo("Nova vida: ", 1);
+        p.setNome(novoNome);
         p.setVidaMaxima(novaVida);
         p.setVida(novaVida);
-
-        p.setDano(Entrada.lerInteiroMinimo("Novo dano: ", 1));
+        p.setDano(novoDano);
         System.out.println("Personagem atualizado!");
     }
 }
