@@ -1,4 +1,0 @@
-Na pasta do projeto (onde ficam as pastas Jogo, personagens e src):
-
-  javac -d out personagens/*.java Jogo/*.java src/Main.java
-  java -cp out src.Main

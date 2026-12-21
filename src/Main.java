@@ -22,7 +22,7 @@ public class Main {
             System.out.println("5 - Excluir Personagem");
             System.out.println("6 - Iniciar Batalha");
             System.out.println("7 - Sair");
-            acao = Entrada.lerInteiro("Escolha: ", 1, 7); // CORRECAO: texto no menu nao derruba mais o programa
+            acao = Entrada.lerInteiro("Escolha: ", 1, 7); //texto no menu nao derruba mais o programa
 
             switch (acao) {
                 case 1:

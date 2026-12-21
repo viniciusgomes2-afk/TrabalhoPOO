@@ -22,7 +22,7 @@ public class Mago extends Personagem {
         }
     }
 
-    // CORRECAO: depois da batalha o mago tambem recupera a mana
+    //depois da batalha o mago tambem recupera a mana
     @Override
     public void restaurar() {
         super.restaurar();

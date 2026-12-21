@@ -1,14 +1,14 @@
 package personagens;
 
 public class Guerreiro extends Personagem {
-    private int armadura; // porcentagem de reducao de dano (0 a 100)
+    private int armadura; //porcentagem de reducao de dano (0 a 100)
 
     public Guerreiro(String nome, int vida, int dano, int armadura) {
         super(nome, vida, dano);
         this.armadura = limitar(armadura);
     }
 
-    // CORRECAO: armadura fica sempre entre 0 e 100
+    //armadura fica sempre entre 0 e 100
     private static int limitar(int valor) {
         return Math.max(0, Math.min(100, valor));
     }

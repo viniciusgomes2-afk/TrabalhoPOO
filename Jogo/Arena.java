@@ -21,7 +21,7 @@ public class Arena {
             System.out.println("Nenhum personagem cadastrado.");
             return;
         }
-        for (int i = 0; i < listaPersonagens.size(); i++) {
+        for (int i = 0; i < listaPersonagens.size(); i++) { //Percorre o arraylist
             System.out.println(i + ". " + listaPersonagens.get(i).getNome());
         }
     }

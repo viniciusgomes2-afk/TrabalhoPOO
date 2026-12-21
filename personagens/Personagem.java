@@ -13,11 +13,11 @@ public abstract class Personagem {
         vidaMaxima = vida;
     }
 
-    // Obriga todas as classes filhas de Personagem a terem um atacar exclusivo
+    // Obriga todas as classes filhas de Personagem a terem um atacar e
     public abstract void atacar(Personagem alvo);
 
     public void receberDano(int danoRecebido) {
-        if (danoRecebido < 0) { // CORRECAO: dano negativo curava o personagem
+        if (danoRecebido < 0) { //dano negativo nao curar o personagem
             danoRecebido = 0;
         }
         vida -= danoRecebido;
@@ -27,7 +27,7 @@ public abstract class Personagem {
         }
     }
 
-    // Volta o personagem ao estado inicial (as classes filhas podem estender)
+    // Volta o personagem ao estado inicial
     public void restaurar() {
         vida = vidaMaxima;
     }
