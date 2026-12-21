@@ -1,14 +1,16 @@
 package src;
 
+import java.util.Scanner;
 import Jogo.Arena;
 import Jogo.Batalha;
-import Jogo.Entrada;
 import personagens.Arqueiro;
 import personagens.Guerreiro;
 import personagens.Mago;
 import personagens.Personagem;
 
 public class Main {
+    private static final Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
         int acao = 0;
         Arena arena1 = new Arena();
@@ -22,25 +24,25 @@ public class Main {
             System.out.println("5 - Excluir Personagem");
             System.out.println("6 - Iniciar Batalha");
             System.out.println("7 - Sair");
-            acao = Entrada.lerInteiro("Escolha: ", 1, 7); //texto no menu nao derruba mais o programa
+            acao = lerInteiro("Escolha: ", 1, 7);
 
             switch (acao) {
                 case 1:
                     System.out.printf("Classe do Personagem:%n1 - Guerreiro%n2 - Mago%n3 - Arqueiro%n");
-                    int escolhaClasse = Entrada.lerInteiro("Escolha: ", 1, 3);
+                    int escolhaClasse = lerInteiro("Escolha: ", 1, 3);
 
-                    String nome = Entrada.lerTexto("Nome: ");
-                    int vida = Entrada.lerInteiroMinimo("Vida: ", 1);
-                    int dano = Entrada.lerInteiroMinimo("Dano: ", 1);
+                    String nome = lerTexto("Nome: ");
+                    int vida = lerInteiro("Vida: ", 1, Integer.MAX_VALUE);
+                    int dano = lerInteiro("Dano: ", 1, Integer.MAX_VALUE);
 
                     if (escolhaClasse == 1) {
-                        int armadura = Entrada.lerInteiro("Armadura (0 a 100): ", 0, 100);
+                        int armadura = lerInteiro("Armadura (0 a 100): ", 0, 100);
                         arena1.cadastrarPersonagem(new Guerreiro(nome, vida, dano, armadura));
                     } else if (escolhaClasse == 2) {
-                        int mana = Entrada.lerInteiroMinimo("Mana: ", 0);
+                        int mana = lerInteiro("Mana: ", 0, Integer.MAX_VALUE);
                         arena1.cadastrarPersonagem(new Mago(nome, vida, dano, mana));
                     } else {
-                        int chanceCritico = Entrada.lerInteiro("Chance de critico (0 a 100): ", 0, 100);
+                        int chanceCritico = lerInteiro("Chance de critico (0 a 100): ", 0, 100);
                         arena1.cadastrarPersonagem(new Arqueiro(nome, vida, dano, chanceCritico));
                     }
 
@@ -56,9 +58,9 @@ public class Main {
                     if (arena1.quantidade() == 0) {
                         break;
                     }
-                    String nomeBusca = Entrada.lerTexto("Informe o nome do personagem que deseja consultar: ");
+                    String nomeBusca = lerTexto("Informe o nome do personagem que deseja consultar: ");
                     Personagem encontrado = arena1.buscarPorNome(nomeBusca);
-                    if (encontrado == null) { // CORRECAO: antes imprimia "null"
+                    if (encontrado == null) {
                         System.out.println("Personagem nao encontrado.");
                     } else {
                         System.out.println(encontrado);
@@ -70,7 +72,11 @@ public class Main {
                     if (arena1.quantidade() == 0) {
                         break;
                     }
-                    arena1.editarPersonagem(arena1.pedirId("Informe o id do personagem que deseja editar: "));
+                    int idEditar = lerInteiro("Informe o id do personagem que deseja editar: ", 0, arena1.quantidade() - 1);
+                    String novoNome = lerTexto("Novo nome: ");
+                    int novaVida = lerInteiro("Nova vida: ", 1, Integer.MAX_VALUE);
+                    int novoDano = lerInteiro("Novo dano: ", 1, Integer.MAX_VALUE);
+                    arena1.editarPersonagem(idEditar, novoNome, novaVida, novoDano);
                     break;
 
                 case 5:
@@ -78,7 +84,8 @@ public class Main {
                     if (arena1.quantidade() == 0) {
                         break;
                     }
-                    arena1.excluirPersonagem(arena1.pedirId("Informe o id do personagem que deseja excluir: "));
+                    int idExcluir = lerInteiro("Informe o id do personagem que deseja excluir: ", 0, arena1.quantidade() - 1);
+                    arena1.excluirPersonagem(idExcluir);
                     break;
 
                 case 6:
@@ -89,8 +96,8 @@ public class Main {
                     System.out.println("Iniciando Batalha.");
                     arena1.listarPersonagens();
 
-                    String nomeP1 = Entrada.lerTexto("Nome do primeiro personagem: ");
-                    String nomeP2 = Entrada.lerTexto("Nome do segundo personagem: ");
+                    String nomeP1 = lerTexto("Nome do primeiro personagem: ");
+                    String nomeP2 = lerTexto("Nome do segundo personagem: ");
 
                     Personagem p1 = arena1.buscarPorNome(nomeP1);
                     Personagem p2 = arena1.buscarPorNome(nomeP2);
@@ -106,6 +113,36 @@ public class Main {
                     System.out.println("Saindo...");
                     break;
             }
+        }
+    }
+
+    private static int lerInteiro(String mensagem, int min, int max) {
+        while (true) {
+            System.out.print(mensagem);
+            try {
+                int valor = Integer.parseInt(sc.nextLine());
+                if (valor >= min && valor <= max) {
+                    return valor;
+                }
+                if (max == Integer.MAX_VALUE) {
+                    System.out.println("Digite um numero maior ou igual a " + min + ".");
+                } else {
+                    System.out.println("Digite um numero entre " + min + " e " + max + ".");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Digite apenas numeros inteiros.");
+            }
+        }
+    }
+
+    private static String lerTexto(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String texto = sc.nextLine().trim();
+            if (!texto.isEmpty()) {
+                return texto;
+            }
+            System.out.println("O texto nao pode ficar vazio.");
         }
     }
 }
