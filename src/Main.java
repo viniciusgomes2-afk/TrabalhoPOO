@@ -26,45 +26,57 @@ public class Main {
             acao = sc.nextInt();
 
             switch (acao) {
-                case 1:
-                    System.out.printf("Classe do Personagem:%n1 - Guerreiro%n2 - Mago%n3 - Arqueiro%n");
-                    System.out.print("Escolha: ");
-                    int escolhaClasse = sc.nextInt();
-                    sc.nextLine();
-
+                case 1: 
+                    int escolhaClasse = 4;
+                    while (escolhaClasse > 3 && escolhaClasse > 0) { //Tratamento de erros
+                        System.out.printf("Classe do Personagem:%n1 - Guerreiro%n2 - Mago%n3 - Arqueiro%n");
+                        System.out.print("Escolha: ");
+                        escolhaClasse = sc.nextInt();
+                        if(escolhaClasse > 3 || escolhaClasse <= 0){ //Tratamento de erros
+                            System.out.println("Digite um número válido dentre as opções.");
+                        }
+                        sc.nextLine();
+                    }
+                    
+                    boolean condicao = false;
+                    String nome = null;
+                    while(!condicao){
                     System.out.print("Nome: ");
-                    String nome = sc.nextLine();
+                    nome = sc.nextLine();
+                        if(nome.isBlank()){
+                            System.out.println("O nome nao pode ser vazio!");
+                        } else {
+                            condicao = true;
+                        }
+                    }
 
-                    System.out.print("Vida: ");
-                    int vida = sc.nextInt();
+                    int vida = arena1.lerInteiroPositivo("Vida: ");
 
-                    System.out.print("Dano: ");
-                    int dano = sc.nextInt();
+                    int dano = arena1.lerInteiroPositivo("dano: ");
+
 
                     if (escolhaClasse == 1) {
-                        System.out.print("Armadura: ");
-                        int armadura = sc.nextInt();
+                        int armadura = arena1.lerInteiroPositivo("Armadura: ");
+
 
                         Guerreiro guerreiro = new Guerreiro(nome, vida, dano, armadura);
                         arena1.cadastrarPersonagem(guerreiro);
 
                     } else if (escolhaClasse == 2) {
-                        System.out.print("Mana: ");
-                        int mana = sc.nextInt();
+                        int mana = arena1.lerInteiroPositivo("Mana: ");
 
                         Mago mago = new Mago(nome, vida, dano, mana);
                         arena1.cadastrarPersonagem(mago);
 
                     } else if (escolhaClasse == 3) {
-                        System.out.print("Chance de crítico: ");
-                        int chanceCritico = sc.nextInt();
+                        int chanceCritico = arena1.lerInteiroPositivo("Chance de crítico: ");
+
 
                         Arqueiro arqueiro = new Arqueiro(nome, vida, dano, chanceCritico);
                         arena1.cadastrarPersonagem(arqueiro);
 
                     } else {
-                        System.out.println("Classe inválida!");
-                        break;
+
                     }
 
                     System.out.println("Personagem cadastrado com sucesso!");
@@ -75,7 +87,8 @@ public class Main {
 
                 case 3:
                     sc.nextLine();
-                    System.out.print("Informe quem deseja buscar: ");
+                    arena1.listarPersonagens();
+                    System.out.print("Informe o nome do personagem que deseja consultar: ");
                     String nomeBusca = sc.nextLine();
                     System.out.println(arena1.buscarPorNome(nomeBusca));
                     break;
@@ -88,6 +101,7 @@ public class Main {
                     break;
 
                 case 5:
+                    arena1.listarPersonagens();
                     System.out.print("Informe o id do personagem que deseja excluir: ");
                     int idDelBusca = sc.nextInt();
                     arena1.excluirPersonagem(idDelBusca);
@@ -118,6 +132,10 @@ public class Main {
 
                 case 7:
                     System.out.println("Saindo...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
                     break;
             }
 

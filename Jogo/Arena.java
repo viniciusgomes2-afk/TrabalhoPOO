@@ -1,6 +1,5 @@
 package Jogo;
 
-import java.util.InputMismatchException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -41,41 +40,47 @@ public class Arena {
     public void editarPersonagem(int id){
         System.out.println("Editando o Personagem: " + listaPersonagens.get(id).getNome());
         String novoNome = null;
-        int novaVida = 0;
-        int novoDano = 0;
         boolean condicao = false;
-        
-        while(!condicao){ 
-            System.out.print("Novo nome: " );
+
+        // Nome: repete ate o usuario digitar algo que nao seja vazio
+        while(!condicao){
+            System.out.print("Novo nome: ");
             novoNome = sc.nextLine();
             if(novoNome.isBlank()){
-            System.out.println("O nome nao pode ser vazio!");
-         } else {
-            condicao = true;
-         }
+                System.out.println("O nome nao pode ser vazio!");
+            } else {
+                condicao = true;
+            }
         }
         listaPersonagens.get(id).setNome(novoNome);
-        condicao = false;
 
-        while (!condicao) {
-            try{
-              System.out.print("Nova vida: " );
-              novaVida = sc.nextInt();
-         } catch (InputMismatchException e) {
-              System.out.println("Digite apenas numeros inteiros.");
-              sc.nextLine();   
-        }   
-        }
+        // Vida e dano: usam o metodo auxiliar, que repete ate receber um inteiro maior que zero
+        int novaVida = lerInteiroPositivo("Nova vida: ");
         listaPersonagens.get(id).setVidaMaxima(novaVida);
 
-         try{
-         System.out.print("Novo dano: " );
-            novoDano = sc.nextInt();
-         } catch (InputMismatchException e){
-            System.out.println("Digite apenas numeros inteiros.");
-            sc.nextLine();   
-         }
-         listaPersonagens.get(id).setDano(novoDano);
-   }
-}
+        int novoDano = lerInteiroPositivo("Novo dano: ");
+        listaPersonagens.get(id).setDano(novoDano);
+    }
 
+    public int lerInteiroPositivo(String mensagem){
+        boolean valido = false;
+        int valor = 0;
+
+        while(!valido){
+            try{
+                System.out.print(mensagem);
+                valor = sc.nextInt();
+                sc.nextLine();
+                if(valor > 0){
+                    valido = true;
+                } else {
+                    System.out.println("O valor precisa ser maior que zero.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Digite apenas numeros inteiros.");
+                sc.nextLine(); 
+            }
+        }
+        return valor;
+    }
+}

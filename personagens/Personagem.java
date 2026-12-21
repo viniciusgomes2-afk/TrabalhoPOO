@@ -62,7 +62,5 @@ public abstract class Personagem {
 
     public void setVidaMaxima(int vidaMaxima) {
         this.vidaMaxima = vidaMaxima;
-    }
-
-    
+    }      
 }
