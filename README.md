@@ -32,7 +32,6 @@ Durante o desenvolvimento, foram utilizados alguns dos principais conceitos de P
 - **Herança:** Guerreiro, Mago e Arqueiro herdam características da classe Personagem.
 - **Abstração:** Personagem é uma classe abstrata, que serve como base para as outras classes.
 - **Polimorfismo:** cada personagem possui sua própria implementação do método de ataque.
-- **Interface:** a interface Atacavel define o método de ataque.
 - **Coleções:** foi utilizado ArrayList para armazenar os personagens.
 
 ## Organização dos arquivos
