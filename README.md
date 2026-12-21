@@ -59,10 +59,89 @@ MiniRPG-POO/
 │
 ├── README.md
 
-Diagrama UML
+## Diagrama de classes
 
-O diagrama abaixo mostra como as classes do projeto estão relacionadas.
-<img width="2744" height="2452" alt="image" src="https://github.com/user-attachments/assets/51e7c9ef-bfa1-40e1-9dd1-b9b964ddbeff" />
+O diagrama abaixo representa as classes e os relacionamentos presentes na implementação atual do projeto.
+
+```mermaid
+classDiagram
+    class Personagem {
+        <<abstract>>
+        -String nome
+        -int vida
+        -int dano
+        -int vidaMaxima
+        +Personagem(String nome, int vida, int dano)
+        +atacar(Personagem alvo)* void
+        +receberDano(int danoRecebido) void
+        +restaurar() void
+        +estaVivo() boolean
+        +getNome() String
+        +getDano() int
+        +getVida() int
+        +getVidaMaxima() int
+        +toString() String
+        +setNome(String nome) void
+        +setVida(int vida) void
+        +setDano(int dano) void
+        +setVidaMaxima(int vidaMaxima) void
+    }
+
+    class Guerreiro {
+        -int armadura
+        +Guerreiro(String nome, int vida, int dano, int armadura)
+        -limitar(int valor)$ int
+        +atacar(Personagem alvo) void
+        +receberDano(int danoRecebido) void
+        +setArmadura(int armadura) void
+        +toString() String
+    }
+
+    class Mago {
+        -int mana
+        -int manaInicial
+        +Mago(String nome, int vida, int dano, int mana)
+        +atacar(Personagem alvo) void
+        +restaurar() void
+        +setMana(int mana) void
+        +toString() String
+    }
+
+    class Arqueiro {
+        -int chanceCritico
+        -Random sorteio
+        +Arqueiro(String nome, int vida, int dano, int chanceCritico)
+        -limitar(int valor)$ int
+        +atacar(Personagem alvo) void
+        +toString() String
+        +setChanceCritico(int chanceCritico) void
+    }
+
+    class Arena {
+        -ArrayList~Personagem~ listaPersonagens
+        +cadastrarPersonagem(Personagem personagem) void
+        +quantidade() int
+        +listarPersonagens() void
+        +excluirPersonagem(int numeroId) void
+        +buscarPorNome(String nome) Personagem
+        +editarPersonagem(int id, String novoNome, int novaVida, int novoDano) void
+    }
+
+    class Batalha {
+        -Personagem atacante
+        -Personagem defensor
+        +Batalha(Personagem jogador1, Personagem jogador2)
+        +executar(Scanner sc) void
+        -lerEscolha(Scanner sc) int
+    }
+
+    Personagem <|-- Guerreiro
+    Personagem <|-- Mago
+    Personagem <|-- Arqueiro
+    Arena "1" o-- "0..*" Personagem : administra
+    Batalha "1" --> "1" Personagem : atacante
+    Batalha "1" --> "1" Personagem : defensor
+```
 
 ## Autor
 
