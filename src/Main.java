@@ -124,7 +124,8 @@ public class Main {
                 if (valor >= min && valor <= max) {
                     return valor;
                 }
-                if (max == Integer.MAX_VALUE) {
+                //Erros
+                if (max == Integer.MAX_VALUE) { //2.147.483.647
                     System.out.println("Digite um numero maior ou igual a " + min + ".");
                 } else {
                     System.out.println("Digite um numero entre " + min + " e " + max + ".");
@@ -139,7 +140,7 @@ public class Main {
         while (true) {
             System.out.print(mensagem);
             String texto = sc.nextLine().trim();
-            if (!texto.isEmpty()) {
+            if (!texto.isEmpty()) {  //Verifica se o texto é vazio
                 return texto;
             }
             System.out.println("O texto nao pode ficar vazio.");

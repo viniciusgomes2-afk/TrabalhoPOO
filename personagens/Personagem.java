@@ -17,7 +17,7 @@ public abstract class Personagem {
     public abstract void atacar(Personagem alvo);
 
     public void receberDano(int danoRecebido) {
-        if (danoRecebido < 0) { //dano negativo nao curar o personagem
+        if (danoRecebido < 0) {
             danoRecebido = 0;
         }
         vida -= danoRecebido;
