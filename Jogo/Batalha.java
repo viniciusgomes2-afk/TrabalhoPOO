@@ -1,5 +1,6 @@
 package Jogo;
 
+import java.util.Scanner;
 import personagens.Personagem;
 
 public class Batalha {
@@ -11,12 +12,12 @@ public class Batalha {
         defensor = jogador2;
     }
 
-    public void executar() {
+    public void executar(Scanner sc) {
         while (atacante.estaVivo() && defensor.estaVivo()) {
             System.out.println("Turno do jogador " + atacante.getNome());
             System.out.println(atacante.getVida() + "/" + atacante.getVidaMaxima() + " HP");
             System.out.printf("O que deseja fazer? %n1- Atacar%n2- Fugir%n");
-            int decisao = Entrada.lerInteiro("Escolha: ", 1, 2);
+            int decisao = lerEscolha(sc);
 
             if (decisao == 2) {
                 System.out.println(atacante.getNome() + " fugiu da batalha.");
@@ -27,16 +28,29 @@ public class Batalha {
 
             if (!defensor.estaVivo()) {
                 System.out.println(atacante.getNome() + " venceu!");
-                // Os dois voltam ao estado inicial (vida e, no caso do mago, mana)
                 atacante.restaurar();
                 defensor.restaurar();
-                return; // CORRECAO: antes so dava break no switch e a batalha nunca acabava
+                return;
             }
 
-            // Troca os papeis: quem defendeu agora ataca
             Personagem temporario = atacante;
             atacante = defensor;
             defensor = temporario;
+        }
+    }
+
+    private int lerEscolha(Scanner sc) {
+        while (true) {
+            System.out.print("Escolha: ");
+            try {
+                int escolha = Integer.parseInt(sc.nextLine());
+                if (escolha == 1 || escolha == 2) {
+                    return escolha;
+                }
+                System.out.println("Escolha 1 ou 2.");
+            } catch (NumberFormatException e) {
+                System.out.println("Digite apenas numeros.");
+            }
         }
     }
 }
